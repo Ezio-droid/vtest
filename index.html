@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Rose for You 🌹</title>
+    <style>
+        /* --- Base Styles & Animation Setup (Same as before) --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* Deepened background for contrast against the richer rose */
+            background: linear-gradient(135deg, #0f050f 0%, #3a1325 100%);
+            font-family: 'Georgia', serif;
+            overflow: hidden;
+            color: white;
+        }
+        #overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8); z-index: 100;
+            display: flex; justify-content: center; align-items: center;
+            cursor: pointer; transition: opacity 1s ease;
+        }
+        #overlay h2 {
+            border: 2px solid white; padding: 20px 40px; border-radius: 50px;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.05); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.8; }
+        }
+        .container {
+            text-align: center; display: none; flex-direction: column;
+            align-items: center; z-index: 10;
+        }
+        .rose-container {
+            position: relative; width: 300px; height: 450px; margin: 0 auto;
+        }
+
+        /* --- Stem & Leaves (Slightly darkened for realism) --- */
+        .stem {
+            position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+            width: 10px; height: 320px;
+            background: linear-gradient(to right, #2d5016, #1a330a 60%, #3d6b1f);
+            border-radius: 5px; animation: growStem 2s ease-out;
+            box-shadow: inset 2px 0 5px rgba(0,0,0,0.4);
+        }
+        @keyframes growStem { from { height: 0; } to { height: 320px; } }
+        .leaf {
+            position: absolute; width: 55px; height: 35px;
+            background: linear-gradient(135deg, #3d6b1f, #1a330a);
+            border-radius: 0 60% 0 60%; opacity: 0;
+            box-shadow: inset 3px 3px 5px rgba(255,255,255,0.1), inset -3px -3px 5px rgba(0,0,0,0.5);
+            animation: leafGrow 1s ease-out forwards;
+        }
+        .leaf-left { bottom: 140px; left: 50%; transform: translateX(-55px) rotate(-35deg); animation-delay: 1s; }
+        .leaf-right { bottom: 200px; left: 50%; transform: translateX(5px) rotate(35deg) scaleX(-1); animation-delay: 1.2s; }
+        @keyframes leafGrow { to { opacity: 1; } }
+        .sepals { position: absolute; bottom: 310px; left: 50%; transform: translateX(-50%); width: 80px; height: 40px; z-index: 1; }
+        .sepal {
+            position: absolute; width: 25px; height: 40px;
+            background: linear-gradient(to bottom, #3d6b1f, #1a330a);
+            border-radius: 50% 50% 0 0; opacity: 0; animation: sepalGrow 1s ease-out forwards;
+        }
+        .sepal:nth-child(1) { left: 27px; top: 0; animation-delay: 1.3s; }
+        .sepal:nth-child(2) { left: 10px; top: 5px; transform: rotate(-30deg); animation-delay: 1.35s; }
+        .sepal:nth-child(3) { left: 45px; top: 5px; transform: rotate(30deg); animation-delay: 1.4s; }
+        @keyframes sepalGrow { to { opacity: 1; } }
+
+        /* --- THE REALISTIC ROSE HEAD --- */
+        .rose {
+            position: absolute; bottom: 310px; left: 50%;
+            transform: translateX(-50%) scale(0); width: 180px; height: 180px;
+            animation: bloomRose 2.5s ease-out 1.5s forwards; z-index: 2;
+        }
+        @keyframes bloomRose {
+            0% { transform: translateX(-50%) scale(0); opacity: 0; }
+            100% { transform: translateX(-50%) scale(1); opacity: 1; }
+        }
+
+        /* General Petal Style - The key to realism */
+        .petal, .petal-inner, .petal-center {
+            position: absolute;
+            /* Organic shape, not perfect geometric */
+            border-radius: 50% 50% 45% 45% / 60% 60% 40% 40%;
+            /* Complex gradient for lighting: light tip to dark base */
+            background: linear-gradient(160deg, #ff3857 10%, #c70024 50%, #5e0011 100%);
+            /* Deep shadows to simulate curling edges and depth */
+            box-shadow: 
+                inset 3px 3px 8px rgba(255,255,255,0.25), /* Highlight on edge */
+                inset -5px -8px 12px rgba(0,0,0,0.5),    /* Deep inner shadow */
+                3px 5px 10px rgba(0,0,0,0.3);            /* Drop shadow between layers */
+            transform-origin: bottom center;
+        }
+
+        /* Outer Layers - Large, wide, unfurling */
+        .petal { width: 80px; height: 95px; bottom: 50%; left: 50%; margin-left: -40px; z-index: 3; }
+        .petal:nth-child(1) { transform: rotate(0deg) translateY(10px); }
+        .petal:nth-child(2) { transform: rotate(72deg) translateY(10px); }
+        .petal:nth-child(3) { transform: rotate(144deg) translateY(10px); }
+        .petal:nth-child(4) { transform: rotate(216deg) translateY(10px); }
+        .petal:nth-child(5) { transform: rotate(288deg) translateY(10px); }
+
+        /* Middle Layers - Tighter, slightly darker */
+        .petal-inner {
+            width: 65px; height: 80px; bottom: 52%; left: 50%; margin-left: -32.5px; z-index: 4;
+            background: linear-gradient(160deg, #e62e4d 10%, #a8001e 50%, #4a000d 100%);
+        }
+        .petal-inner:nth-child(6) { transform: rotate(36deg) translateY(5px); }
+        .petal-inner:nth-child(7) { transform: rotate(108deg) translateY(5px); }
+        .petal-inner:nth-child(8) { transform: rotate(180deg) translateY(5px); }
+        .petal-inner:nth-child(9) { transform: rotate(252deg) translateY(5px); }
+        .petal-inner:nth-child(10) { transform: rotate(324deg) translateY(5px); }
+
+        /* Center Core - Very tight, very dark */
+        .petal-center {
+            width: 40px; height: 55px; bottom: 55%; left: 50%; margin-left: -20px; z-index: 5;
+            background: linear-gradient(170deg, #c70024 0%, #750015 60%, #2b0006 100%);
+            border-radius: 50% 50% 30% 30%; /* Tighter shape */
+             box-shadow: inset -3px -5px 10px rgba(0,0,0,0.7);
+        }
+        .petal-center:nth-child(11) { transform: rotate(15deg) translateY(2px) scaleX(0.8); }
+        .petal-center:nth-child(12) { transform: rotate(130deg) translateY(2px) scaleX(0.9); }
+        .petal-center:nth-child(13) { transform: rotate(240deg) translateY(2px) scaleX(0.8); }
+
+
+        /* --- Text & Effects (Same as before) --- */
+        .message {
+            font-size: 2rem; margin-top: 20px; opacity: 0;
+            animation: fadeIn 2s ease forwards 3.5s;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.5); color: #ffcbd1;
+        }
+        .poem {
+            font-style: italic; margin-top: 15px; max-width: 400px;
+            line-height: 1.6; opacity: 0; animation: fadeIn 3s ease forwards 5s;
+            color: #ff9a9e;
+        }
+        @keyframes fadeIn { to { opacity: 1; } }
+
+        .falling-petal {
+            position: fixed; top: -10%; background: linear-gradient(135deg, #ff3857, #c70024);
+            border-radius: 50% 0 50% 30%; /* More organic falling shape */
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+            pointer-events: none; z-index: 100; animation: fall linear forwards;
+        }
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg) rotateX(180deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="overlay" onclick="startApp()">
+        <h2>Tap to Bloom 🌹</h2>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="https://cdn.pixabay.com/download/audio/2022/05/23/audio_849904435b.mp3?filename=romantic-piano-112264.mp3" type="audio/mp3">
+    </audio>
+
+    <div class="container" id="mainContent">
+        <div class="rose-container">
+            <div class="sepals">
+                <div class="sepal"></div>
+                <div class="sepal"></div>
+                <div class="sepal"></div>
+            </div>
+            <div class="stem"></div>
+            <div class="leaf leaf-left"></div>
+            <div class="leaf leaf-right"></div>
+            
+            <div class="rose">
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal-inner"></div>
+                <div class="petal-inner"></div>
+                <div class="petal-inner"></div>
+                <div class="petal-inner"></div>
+                <div class="petal-inner"></div>
+                 <div class="petal-center"></div>
+                <div class="petal-center"></div>
+                <div class="petal-center"></div>
+            </div>
+        </div>
+
+        <h1 class="message">A Rose for You</h1>
+        <p class="poem">
+            "I want to be the reason you look down at your phone and smile....<br>
+            Then walk into a pole."
+        </p>
+    </div>
+
+    <script>
+        function startApp() {
+            document.getElementById('overlay').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('overlay').style.display = 'none';
+            }, 1000);
+
+            document.getElementById('mainContent').style.display = 'flex';
+            const music = document.getElementById('bgMusic');
+            music.volume = 0.5; // Set reasonable volume
+            music.play().catch(e => console.log("Audio play failed:", e));
+
+            // Start falling petals immediately
+            setInterval(createFallingPetal, 400);
+        }
+
+        function createFallingPetal() {
+            const petal = document.createElement('div');
+            petal.classList.add('falling-petal');
+            
+            // More variation in size for realism
+            const size = Math.random() * 12 + 8;
+            petal.style.width = `${size}px`;
+            petal.style.height = `${size * 1.2}px`;
+            petal.style.left = Math.random() * 100 + 'vw';
+            // Slight transparency variation
+            petal.style.opacity = Math.random() * 0.5 + 0.5;
+            
+            const duration = Math.random() * 5 + 5;
+            petal.style.animationDuration = duration + 's';
+            
+            document.body.appendChild(petal);
+
+            setTimeout(() => { petal.remove(); }, duration * 1000);
+        }
+    </script>
+</body>
+</html>
